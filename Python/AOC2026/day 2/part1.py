@@ -8,22 +8,22 @@ file_path = script_dir / "day2input.txt"
 
 
 colors = {"r":0, "o":1, "y":2, "g":3, "b":4, "v":5}
-inputList = []
 totalout = 0
 
 with open(file_path, "r") as file:
 	fileString = file.read().strip()
 
+prev_color = "r"
 for ch in fileString:
-	inputList.append(ch)
-
-for i in range(len(inputList)):
-	if inputList[i-1] == inputList[i]:
+	if colors[ch] == colors[prev_color]:
 		totalout += 6
-	elif inputList[i] > inputList[i-1]:
-		totalout += inputList[i] - inputList[i-1]
+	elif colors[ch] > colors[prev_color]:
+		totalout += colors[ch] - colors[prev_color]
 	else:
-		temp = inputList[i] - inputList[i-1]
+		temp = colors[ch] - colors[prev_color]
 		totalout += 6 + temp
+	prev_color = ch
+
+#im a sturpid idiot and instead of adding numbers I was adding strings the input list was unnececary and broke it ahhh
 
 print(totalout)
