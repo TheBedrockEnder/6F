@@ -1,4 +1,6 @@
 exampleInput = ["9", "*9", "/2", "1->9", "oct", "bksp"]
+actualInput = ["*9", "oct", "1->9", "bksp", "/2", "9", "0->6", "4", "*5"]
+
 
 def pushButton(currentDisplay, buttonPushed):
 	currentDisplayString = str(currentDisplay)
@@ -26,12 +28,13 @@ def pushAllButtons(currentDisplay, buttonList, seenNumbers, numberOfPresses):
 	for button in buttonList:
 		newDisplay = pushButton(currentDisplay, button)
 		seenNumbers.add(newDisplay)
+		pushAllButtons(newDisplay, buttonList, seenNumbers, numberOfPresses-1)
 
 
 
 foundNumbers = set()
 
-pushAllButtons(0, exampleInput, foundNumbers, 3)
+pushAllButtons(0, actualInput, foundNumbers, 3)
 
 print(sum(foundNumbers))
 
