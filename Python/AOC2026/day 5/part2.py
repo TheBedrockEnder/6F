@@ -1,6 +1,9 @@
+import sys
+
+sys.setrecursionlimit(42069)
+
 exampleInput = ["9", "*9", "/2", "1->9", "oct", "bksp"]
 actualInput = ["*9", "oct", "1->9", "bksp", "/2", "9", "0->6", "4", "*5"]
-
 
 def pushButton(currentDisplay, buttonPushed):
 	currentDisplayString = str(currentDisplay)
@@ -23,12 +26,16 @@ def pushButton(currentDisplay, buttonPushed):
 
 
 def pushAllButtons(currentDisplay, buttonList, seenNumbers, numberOfPresses):
-	if numberOfPresses == 0:
-		return
+	childNumbers = set()
 	for button in buttonList:
 		newDisplay = pushButton(currentDisplay, button)
-		seenNumbers.add(newDisplay)
-		pushAllButtons(newDisplay, buttonList, seenNumbers, numberOfPresses-1)
+		if newDisplay < 10000:
+			childNumbers.add(newDisplay)
+
+	for newNumber in childNumbers:
+		if newNumber not in seenNumbers:
+			seenNumbers.add(newNumber)
+			pushAllButtons(newNumber, buttonList, seenNumbers, numberOfPresses)
 
 
 
