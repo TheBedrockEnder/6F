@@ -21,7 +21,12 @@ grid[0][-1] = "7"
 grid[-1][0] = "L"
 grid[-1][-1] = "J"
 
+inLeft = ["-", "7", "J"]
+inRight = ["-", "F", "L"]
+inUp = ["|", "F", "7"]
+inDown = ["|", "L", "J"]
+
 for row in range(rows):
 	for col in range(cols):
 		if grid[row][col] == ".":
-			if grid[row][col+1] ==
+			if grid[row][col+1] in inRight
