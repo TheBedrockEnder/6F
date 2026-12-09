@@ -1,2 +1,1 @@
-usrIn, usrIn2 = int(input("Enter your numerator")), int(input("Enter your denominator"))
-print(usrIn//usrIn2, ", ", usrIn % usrIn2, "/", usrIn2)
+print(f"{(n := int(input('Enter your numerator')))//(d := int(input('Enter your denominator')))}, {n % d}/{d}")
