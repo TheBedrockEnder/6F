@@ -8,4 +8,6 @@ with open(file_path, "r") as file:
 	instructions = [line.strip() for line in file]
 for i in range(len(instructions)):
 	instructions[i] = instructions[i][6:]
-# initalise 
+# initalise the instructions, removing the unnececary acc = at the begining so each is in the format of:
+# acc + x, acc - x, x - acc etc
+# stored as a list, each instruction on each line
