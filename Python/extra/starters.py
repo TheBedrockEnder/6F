@@ -1,3 +1,5 @@
+import bisect
+
 def emailCreator():
 	FN, LN, YR = input("First name"), input("Last name"), input("Year")
 	return(f"{YR[2:4], FN, ".", LN[0]}")
@@ -24,6 +26,12 @@ def IDGen(usrList):
 	usrIDs = list(i)
 	return(usrIDs)
 
+def binarySearch(searchList, searchVal):
+	x = bisect.bisect_left(searchList, searchVal)
+	if x != len(searchList) and searchList[x] == searchVal:
+		return x
+	else:
+		return -1
 
 choice = input("Which to run?")
 
@@ -38,3 +46,10 @@ match choice:
 	case "3":
 		users = [["Jhon", "Smith", 2020], ["Amy", 'Tees', 2026], ['Jhon', 'Smith', 2020]]
 		print(IDGen(users))
+	case '4':
+		tmplist = [1,2,4,10,12,18,40]
+		usrin = int(input('Which number to find?'))
+		if binarySearch(tmplist, usrin) != -1:
+			print(binarySearch(tmplist, usrin))
+		else:
+			print('Not in the list')
