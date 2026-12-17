@@ -1,5 +1,6 @@
 import bisect
 
+
 def emailCreator():
 	FN, LN, YR = input("First name"), input("Last name"), input("Year")
 	return(f"{YR[2:4], FN, ".", LN[0]}")
