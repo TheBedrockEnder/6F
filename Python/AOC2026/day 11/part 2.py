@@ -2,7 +2,7 @@ import os
 
 
 def read_lines_from_file(filepath):
-	with open(os.path.join(os.path.dirname(__file__), "../inputs",filepath), 'r') as f:
+	with open(os.path.join(os.path.dirname(__file__), filepath), 'r') as f:
 		return [line.strip() for line in f]
 
 class Instruction:
@@ -61,17 +61,47 @@ def intersectionRanges(r1, r2):
 	return (start, end) if start <= end else None
 
 # return the ranges of where the condition is satisfied, from the value to pos or neg infinity
-def condition_range(if_op, if_val):
+def conditionRange(if_op, if_val):
 	if if_op == '>':
-		return (if_val + 1, 'inf')
+		return (if_val + 1, float('inf'))
 	if if_op == '<':
-		return ('inf', if_val - 1)
+		return (-float('inf'), if_val - 1)
 	return (None, None)
 
-# What possible range of inputs could trigger the false condition.
-def complement_range(if_op, if_val):
+# return the ranges of where the condition is not satisfied, from the value to pos or neg infinity
+def complementRange(if_op, if_val):
 	if if_op == '>':
-		return (None, if_val)
+		return (-float('inf'), if_val)
 	if if_op == '<':
-		return (if_val, None)
-	return None
+		return (if_val, float('inf'))
+	return (None, None)
+
+def part2(filename):
+	instructions = [Instruction(line) for line in read_lines_from_file(filename)]
+	ranges = [(2026, 2026)]
+	for instruction in reversed(instructions):
+		new_ranges = []
+		for r in ranges:
+			# candidate is the input range that would produce the output range r if there was no if condition
+			if instruction.is_add_op:
+				candidate = (r[0] - instruction.op_val, r[1] - instruction.op_val)
+			else:
+				candidate = (instruction.op_val - r[1], instruction.op_val - r[0])
+
+			if instruction.if_op is None:
+				new_ranges.append(candidate)
+				continue
+
+			true_start, true_end = conditionRange(instruction.if_op, instruction.if_val)
+			true_pre_range = intersectionRanges(candidate, (true_start, true_end))
+			if true_pre_range is not None:
+				new_ranges.append(true_pre_range)
+
+			false_start, false_end = complementRange(instruction.if_op, instruction.if_val)
+			false_pre_range = intersectionRanges(r, (false_start, false_end))
+			if false_pre_range is not None:
+				new_ranges.append(false_pre_range)
+		ranges = combineRanges(new_ranges)
+	print(f"Part 2: {addRanges(ranges)}")
+
+part2('day11input.txt')
