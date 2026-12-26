@@ -1,0 +1,1 @@
+Most of day 10, 12 and one other day (8?) mainly part 2 was done with heavy assistance from my dad. I understand all of these and can likely recreate them, but the solutions to these are not fully my own, and I do not want to pretend they are.
